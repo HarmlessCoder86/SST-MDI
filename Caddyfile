@@ -1,0 +1,19 @@
+# DMS - Daily Management System
+# For production, replace localhost with your domain: dms.yourdomain.com
+:80 {
+    # API routes
+    handle /api/* {
+        reverse_proxy backend:8001
+    }
+
+    # Uploaded files (static serve)
+    handle /uploads/* {
+        root * /srv
+        file_server
+    }
+
+    # Frontend SPA
+    handle {
+        reverse_proxy frontend:80
+    }
+}
